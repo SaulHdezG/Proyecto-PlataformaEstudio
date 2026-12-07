@@ -14,6 +14,11 @@ webpush.setVapidDetails(
   process.env.VAPID_PRIVATE_KEY
 )
 
+app.get('/', (req, res) => {
+  res.status(200).send('OK');
+});
+
+
 app.post('/api/send-reminders', async (req, res) => {
   // Candado de seguridad para que solo tú o cron-job.org puedan llamarlo
   if (req.headers['x-cron-secret'] !== process.env.CRON_SECRET) {
